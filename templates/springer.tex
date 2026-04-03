@@ -1,0 +1,292 @@
+%% =============================================================================
+%% Springer Nature Journal Article Template
+%% Compatible with: Journal of Material Cycles and Waste Management,
+%%                  Environmental Science and Pollution Research,
+%%                  Biomass Conversion and Biorefinery, etc.
+%% =============================================================================
+%% If svjour3.cls is available, use:
+%%   \documentclass[smallextended]{svjour3}
+%% Otherwise fall back to standard article class with Springer-like formatting:
+\documentclass[smallextended]{svjour3}
+%% Options: smallextended | twocolumn | smallcondensed
+
+%% ---------------------------------------------------------------------------
+%% Packages
+%% ---------------------------------------------------------------------------
+\usepackage{amsmath,amssymb}       % Mathematics
+\usepackage{graphicx}              % Figures
+\usepackage{booktabs}              % Professional tables
+\usepackage{siunitx}               % SI units
+\usepackage{hyperref}              % Clickable references
+\usepackage{multirow}              % Multi-row cells
+\usepackage{subcaption}            % Sub-figures (use subfig if subcaption conflicts)
+\usepackage{xcolor}                % Colors
+\usepackage{natbib}                % Flexible bibliography (author-year or numbered)
+\usepackage{lineno}                % Line numbers for review
+
+%% siunitx setup
+\sisetup{
+  detect-all,
+  per-mode = symbol,
+}
+
+%% Journal information
+\journalname{Waste and Biomass Valorization}
+
+%% =============================================================================
+\begin{document}
+
+%% ---------------------------------------------------------------------------
+%% Title
+%% ---------------------------------------------------------------------------
+\title{Co-composting of Garden Waste and Food Waste:
+       Process Optimization and Compost Quality Assessment%
+  \thanks{This work was supported by the National Key R\&D Program of
+          China (Grant No.\ 20xxYFCxxxxxxx).}
+}
+
+%% ---------------------------------------------------------------------------
+%% Running title (short title for header)
+%% ---------------------------------------------------------------------------
+%\titlerunning{Co-composting of Garden and Food Waste}
+
+%% ---------------------------------------------------------------------------
+%% Authors
+%% ---------------------------------------------------------------------------
+\author{First Author \and
+        Second Author \and
+        Third Author}
+
+%\authorrunning{F. Author et al.}
+
+%% ---------------------------------------------------------------------------
+%% Affiliations
+%% ---------------------------------------------------------------------------
+\institute{
+  First Author \at
+    School of Environmental Science and Engineering, \\
+    University Name, City 000000, China \\
+    Tel.: +86-xxx-xxxx-xxxx \\
+    \email{first.author@university.edu.cn}
+  \and
+  Second Author \at
+    College of Resources and Environment, \\
+    Another University, City 000000, China
+  \and
+  Third Author \at
+    School of Environmental Science and Engineering, \\
+    University Name, City 000000, China
+}
+
+\date{Received: date / Accepted: date}
+% The correct dates will be entered by the editor
+
+%% ---------------------------------------------------------------------------
+\maketitle
+
+%% ---------------------------------------------------------------------------
+%% Abstract
+%% ---------------------------------------------------------------------------
+\begin{abstract}
+% Purpose (1–2 sentences)
+Efficient co-processing of garden waste (GW) and food waste (FW) through
+composting is an important strategy for organic waste management.
+% Methods (2–3 sentences)
+This study investigated co-composting of GW and FW at different mixing ratios
+(GW:FW = 3:1, 2:1, 1:1, and 1:2, by wet weight) using an in-vessel composting
+system over a \SI{60}{\day} period. Compost maturity was evaluated via
+temperature profiles, C/N ratio, germination index (GI), and
+phytotoxicity assays.
+% Results (2–3 sentences)
+The 2:1 (GW:FW) ratio achieved the highest thermophilic temperature
+(\SI{68.5}{\degreeCelsius}) and longest sustained thermophilic phase
+(\SI{12}{\day}). Final compost quality met the Chinese national standard
+(NY~525-2012) with a GI of \SI{95.3}{\percent}.
+% Conclusions (1–2 sentences)
+These results demonstrate that garden waste serves as an effective bulking
+agent for food waste composting, and the 2:1 ratio is recommended for
+municipal composting operations.
+
+\keywords{Garden waste \and Food waste \and Co-composting \and
+          Germination index \and Compost maturity \and C/N ratio}
+\end{abstract}
+
+%% ---------------------------------------------------------------------------
+%% Line numbers (comment out for final submission)
+%% ---------------------------------------------------------------------------
+% \linenumbers
+
+%% ===========================================================================
+%% 1. INTRODUCTION
+%% ===========================================================================
+\section{Introduction}\label{sec:introduction}
+
+% Paragraph 1 – Global waste generation, garden waste fraction
+% Paragraph 2 – Co-composting advantages (moisture, C/N balancing, porosity)
+% Paragraph 3 – Knowledge gap: optimal GW:FW ratios, process kinetics
+% Paragraph 4 – Study objectives
+
+The specific objectives of this study were to:
+\begin{enumerate}
+  \item determine the optimal GW-to-FW mixing ratio for co-composting;
+  \item evaluate the composting process through physicochemical indicators; and
+  \item assess the maturity and safety of the final compost product.
+\end{enumerate}
+
+%% ===========================================================================
+%% 2. MATERIALS AND METHODS
+%% ===========================================================================
+\section{Materials and Methods}\label{sec:methods}
+
+\subsection{Feedstock Collection and Characterization}\label{subsec:feedstock}
+% Garden waste source (pruning, leaves, grass), seasonal collection
+% Food waste source (canteen, pre-consumer)
+% Initial characterization: moisture, VS, C/N, pH
+
+\subsection{Composting Experiment Design}\label{subsec:design}
+% Reactor description, mixing ratios, replicates
+% Turning frequency, aeration, moisture adjustment
+
+\subsection{Sampling and Monitoring}\label{subsec:sampling}
+% Temperature, pH, EC, moisture monitoring schedule
+% Sampling points along the composting timeline
+
+\subsection{Analytical Methods}\label{subsec:analytical}
+
+\subsubsection{Physicochemical Properties}
+% pH, EC, moisture content, organic matter, TOC, TN
+
+\subsubsection{Maturity and Stability Indicators}
+% GI (germination index), C/N ratio, CO2 evolution, humic substances
+
+\subsubsection{Microbial Community Analysis}
+% 16S rRNA gene sequencing, if applicable
+
+\subsubsection{Heavy Metal Analysis}
+% Digestion method, ICP-OES/MS measurement
+
+\subsection{Statistical Analysis}\label{subsec:stats}
+% ANOVA, Tukey HSD, software (SPSS / R)
+
+%% ===========================================================================
+%% 3. RESULTS AND DISCUSSION
+%% ===========================================================================
+\section{Results and Discussion}\label{sec:results}
+
+\subsection{Temperature Profiles}\label{subsec:temperature}
+% Temperature evolution for different ratios
+
+\subsection{pH and EC Changes}\label{subsec:ph-ec}
+% Trends, acceptable ranges
+
+\subsection{Organic Matter Degradation}\label{subsec:om}
+% VS reduction, TOC loss
+
+%% ---------------------------------------------------------------------------
+%% Example Table
+%% ---------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \caption{Initial characteristics of garden waste (GW) and food waste (FW)
+           feedstocks (mean $\pm$ SD, $n=3$).}
+  \label{tab:feedstock}
+  \begin{tabular}{@{}lSS@{}}
+    \toprule
+    \textbf{Parameter}
+      & {\textbf{GW}}
+      & {\textbf{FW}} \\
+    \midrule
+    Moisture (\%)         & 45.2  & 78.6  \\
+    pH                    &  6.8  &  4.5  \\
+    EC (\si{mS/cm})       &  2.1  &  5.8  \\
+    TOC (\% d.b.)         & 42.3  & 48.1  \\
+    TN (\% d.b.)          &  1.2  &  2.8  \\
+    C/N ratio             & 35.3  & 17.2  \\
+    Volatile solids (\%)  & 82.5  & 91.3  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{C/N Ratio Evolution}\label{subsec:cn}
+% C/N decrease as indicator of stabilization
+
+\subsection{Germination Index}\label{subsec:gi}
+% GI > 80% indicates maturity
+
+%% ---------------------------------------------------------------------------
+%% Example Figure
+%% ---------------------------------------------------------------------------
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=0.9\linewidth]{figures/temperature_profile.pdf}
+  \rule{0.9\linewidth}{6cm}% placeholder – replace with actual figure
+  \caption{Temperature profiles during co-composting of garden waste and
+           food waste at different mixing ratios over \SI{60}{\day}.}
+  \label{fig:temperature}
+\end{figure}
+
+\subsection{Heavy Metal Concentrations}\label{subsec:heavy-metals}
+% Compliance with national standards
+
+\subsection{Microbial Community Dynamics}\label{subsec:microbes}
+% Dominant phyla during thermophilic and curing phases
+
+%% ===========================================================================
+%% 4. CONCLUSIONS
+%% ===========================================================================
+\section{Conclusions}\label{sec:conclusions}
+
+% 3–5 bullet-style findings
+% Practical recommendation
+% Future work
+
+%% ===========================================================================
+%% Declarations
+%% ===========================================================================
+\section*{Declarations}
+
+\subsection*{Funding}
+This work was funded by the National Key R\&D Program of China
+(Grant No.\ 20xxYFCxxxxxxx) and the Provincial Natural Science Foundation
+(Grant No.\ xxxxxxxx).
+
+\subsection*{Conflict of Interest}
+The authors declare no conflict of interest.
+
+\subsection*{Ethics Approval}
+Not applicable.
+
+\subsection*{Consent to Participate}
+Not applicable.
+
+\subsection*{Consent for Publication}
+All authors consent to the publication of this manuscript.
+
+\subsection*{Data Availability}
+The datasets generated and analyzed during the current study are available
+from the corresponding author on reasonable request.
+
+\subsection*{Author Contributions}
+\textbf{First Author:} Conceptualization, Investigation, Writing – Original
+Draft.
+\textbf{Second Author:} Supervision, Funding acquisition.
+\textbf{Third Author:} Formal analysis, Visualization.
+
+%% ===========================================================================
+%% Compliance with Ethical Standards
+%% ===========================================================================
+\section*{Compliance with Ethical Standards}
+
+This research did not involve human participants or animals. All waste
+materials were collected from public municipal sources with appropriate
+permissions. The authors confirm compliance with the journal's ethical
+guidelines and the Committee on Publication Ethics (COPE) standards.
+
+%% ===========================================================================
+%% References
+%% ===========================================================================
+\bibliographystyle{spbasic}       % Springer basic style (author-year)
+%% Use spmpsci for physics/math, spphys for physics journals
+\bibliography{references}
+
+\end{document}

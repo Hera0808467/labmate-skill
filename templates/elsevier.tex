@@ -1,0 +1,287 @@
+%% =============================================================================
+%% Elsevier Journal Article Template
+%% Compatible with: Bioresource Technology, Waste Management,
+%%                  Journal of Cleaner Production, etc.
+%% =============================================================================
+\documentclass[review,3p,authoryear]{elsarticle}
+%% Options:
+%%   review   – double-spaced for review
+%%   3p       – three-column final layout (use 5p for two-column)
+%%   authoryear / number – citation style
+
+%% ---------------------------------------------------------------------------
+%% Packages
+%% ---------------------------------------------------------------------------
+\usepackage{amsmath,amssymb}       % Mathematics
+\usepackage{graphicx}              % Figures
+\usepackage{booktabs}              % Professional tables
+\usepackage{siunitx}               % SI units  e.g. \SI{450}{\degreeCelsius}
+\usepackage{hyperref}              % Clickable cross-references
+\usepackage{lineno}                % Line numbers (required by many Elsevier journals)
+\usepackage{subcaption}            % Sub-figures
+\usepackage{multirow}              % Multi-row table cells
+\usepackage{xcolor}                % Colored text (useful for TODO notes)
+
+%% siunitx setup
+\sisetup{
+  detect-all,
+  per-mode = symbol,
+}
+
+%% Turn on line numbering for review
+\modulolinenumbers[5]
+
+%% Elsevier bibliography style
+\bibliographystyle{elsarticle-harv}
+%% Use elsarticle-num for numbered citations
+
+%% Journal name macro (appears in header)
+\journal{Bioresource Technology}
+
+%% =============================================================================
+%% Document
+%% =============================================================================
+\begin{document}
+
+\begin{frontmatter}
+
+%% ---------------------------------------------------------------------------
+%% Title
+%% ---------------------------------------------------------------------------
+\title{Pyrolysis of Garden Waste Biomass for Biochar Production:\\
+       Effects of Temperature on Physicochemical Properties}
+
+%% ---------------------------------------------------------------------------
+%% Authors and Affiliations
+%% ---------------------------------------------------------------------------
+\author[addr1]{First Author\corref{cor1}}
+\ead{first.author@university.edu.cn}
+
+\author[addr1,addr2]{Second Author}
+\ead{second.author@university.edu.cn}
+
+\author[addr2]{Third Author}
+
+\cortext[cor1]{Corresponding author. Tel.: +86-xxx-xxxx-xxxx}
+
+\affiliation[addr1]{organization={School of Environmental Science and Engineering},
+             addressline={University Name},
+             city={City},
+             postcode={000000},
+             country={China}}
+
+\affiliation[addr2]{organization={State Key Laboratory of Environmental Geochemistry},
+             addressline={Institute Name},
+             city={City},
+             postcode={000000},
+             country={China}}
+
+%% ---------------------------------------------------------------------------
+%% Abstract
+%% ---------------------------------------------------------------------------
+\begin{abstract}
+% Background & Motivation (1–2 sentences)
+Garden waste represents a significant proportion of municipal solid waste, yet
+its valorization potential remains underexplored.
+% Methods (2–3 sentences)
+In this study, garden waste biomass was pyrolyzed at temperatures ranging from
+\SIrange{300}{700}{\degreeCelsius} under nitrogen atmosphere.
+The resulting biochars were characterized by proximate/ultimate analysis,
+BET surface area, FTIR, XRD, SEM, and TGA.
+% Key Results (2–3 sentences)
+Results showed that pyrolysis temperature significantly affected biochar yield
+(\SIrange{28.5}{45.3}{\percent}), surface area
+(\SIrange{5.2}{287.6}{\metre\squared\per\gram}), and
+functional group composition.
+% Significance / Implications (1–2 sentences)
+These findings provide guidance for optimizing garden waste biochar production
+for soil amendment and contaminant adsorption applications.
+\end{abstract}
+
+%% ---------------------------------------------------------------------------
+%% Keywords (max 6)
+%% ---------------------------------------------------------------------------
+\begin{keyword}
+Garden waste \sep Pyrolysis \sep Biochar \sep Characterization \sep
+Temperature effect \sep Soil amendment
+\end{keyword}
+
+\end{frontmatter}
+
+%% ---------------------------------------------------------------------------
+%% Line numbers (comment out for final version)
+%% ---------------------------------------------------------------------------
+\linenumbers
+
+%% ===========================================================================
+%% 1. INTRODUCTION
+%% ===========================================================================
+\section{Introduction}\label{sec:introduction}
+
+% Paragraph 1 – Broad context: garden waste generation & challenges
+% Paragraph 2 – Current treatment methods and limitations
+% Paragraph 3 – Pyrolysis as a valorization strategy; biochar benefits
+% Paragraph 4 – Knowledge gap: effect of process parameters on GW biochar
+% Paragraph 5 – Objectives of this study (bulleted or narrative)
+
+The objectives of this study were to:
+\begin{enumerate}
+  \item investigate the effect of pyrolysis temperature on garden waste biochar yield;
+  \item characterize the physicochemical properties of the produced biochars; and
+  \item evaluate the potential applications of garden waste biochar for soil amendment.
+\end{enumerate}
+
+%% ===========================================================================
+%% 2. MATERIALS AND METHODS
+%% ===========================================================================
+\section{Materials and Methods}\label{sec:methods}
+
+\subsection{Feedstock Collection and Preparation}\label{subsec:feedstock}
+% Describe garden waste source, composition, drying, grinding, sieving
+
+\subsection{Pyrolysis Experiments}\label{subsec:pyrolysis}
+% Reactor type, temperature program, residence time, N2 flow rate
+
+\subsection{Biochar Characterization}\label{subsec:characterization}
+
+\subsubsection{Proximate and Ultimate Analysis}
+% ASTM standards, equipment model
+
+\subsubsection{Surface Area and Porosity (BET)}
+% N2 adsorption–desorption, degassing conditions
+
+\subsubsection{FTIR Spectroscopy}
+% Wavenumber range, resolution, KBr pellet
+
+\subsubsection{X-ray Diffraction (XRD)}
+% 2θ range, scan speed
+
+\subsubsection{Scanning Electron Microscopy (SEM)}
+% Accelerating voltage, gold sputtering
+
+\subsubsection{Thermogravimetric Analysis (TGA)}
+% Temperature range, heating rate, atmosphere
+
+\subsection{Statistical Analysis}\label{subsec:statistics}
+% Software, ANOVA, significance level
+
+%% ===========================================================================
+%% 3. RESULTS AND DISCUSSION
+%% ===========================================================================
+\section{Results and Discussion}\label{sec:results}
+
+\subsection{Feedstock Characteristics}\label{subsec:feedstock-char}
+% Table 1 – proximate & ultimate analysis of raw garden waste
+
+%% ---------------------------------------------------------------------------
+%% Example Table
+%% ---------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \caption{Proximate and ultimate analysis of garden waste feedstock
+           (dry basis, wt\%).}
+  \label{tab:feedstock}
+  \begin{tabular}{@{}lS[table-format=2.2]@{}}
+    \toprule
+    \textbf{Parameter}       & {\textbf{Value}} \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{Proximate analysis}} \\
+    Moisture                  & 8.35  \\
+    Volatile matter           & 72.18 \\
+    Ash                       & 6.42  \\
+    Fixed carbon\textsuperscript{a} & 13.05 \\
+    \addlinespace
+    \multicolumn{2}{@{}l}{\textit{Ultimate analysis}} \\
+    C                         & 46.53 \\
+    H                         & 6.12  \\
+    N                         & 1.28  \\
+    S                         & 0.15  \\
+    O\textsuperscript{a}      & 39.50 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\footnotesize \textsuperscript{a}Calculated by difference.}
+\end{table}
+
+\subsection{Effect of Temperature on Biochar Yield}\label{subsec:yield}
+% Yield vs temperature curve
+
+\subsection{Surface Area and Porosity}\label{subsec:bet}
+% BET results, pore size distribution
+
+\subsection{FTIR Analysis}\label{subsec:ftir}
+% Functional group evolution with temperature
+
+%% ---------------------------------------------------------------------------
+%% Example Figure
+%% ---------------------------------------------------------------------------
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=0.85\linewidth]{figures/ftir_spectra.pdf}
+  \rule{0.85\linewidth}{5cm}% placeholder – replace with actual figure
+  \caption{FTIR spectra of garden waste biochars produced at different
+           pyrolysis temperatures.}
+  \label{fig:ftir}
+\end{figure}
+
+\subsection{XRD Analysis}\label{subsec:xrd}
+% Crystalline structure changes
+
+\subsection{Surface Morphology (SEM)}\label{subsec:sem}
+% Pore development with temperature
+
+\subsection{Thermal Stability (TGA)}\label{subsec:tga}
+% Mass loss curves, DTG peaks
+
+\subsection{Implications for Application}\label{subsec:implications}
+% Soil amendment, adsorption potential
+
+%% ===========================================================================
+%% 4. CONCLUSIONS
+%% ===========================================================================
+\section{Conclusions}\label{sec:conclusions}
+
+% Summarize 3–5 key findings
+% State practical significance
+% Suggest future research directions
+
+%% ===========================================================================
+%% Acknowledgements
+%% ===========================================================================
+\section*{Acknowledgements}
+This work was supported by the National Natural Science Foundation of China
+(Grant No.\ XXXXXXXX).
+
+%% ===========================================================================
+%% Declaration of Competing Interest
+%% ===========================================================================
+\section*{Declaration of Competing Interest}
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work reported
+in this paper.
+
+%% ===========================================================================
+%% CRediT Author Statement
+%% ===========================================================================
+\section*{CRediT Authorship Contribution Statement}
+\textbf{First Author:} Conceptualization, Methodology, Investigation,
+Writing – Original Draft.
+\textbf{Second Author:} Supervision, Funding acquisition,
+Writing – Review \& Editing.
+\textbf{Third Author:} Formal analysis, Visualization.
+
+%% ===========================================================================
+%% References
+%% ===========================================================================
+\bibliography{references}
+%% Place your .bib file in the same directory or adjust the path.
+
+%% ===========================================================================
+%% Supplementary Material (optional)
+%% ===========================================================================
+% \section*{Supplementary Material}
+% Supplementary data associated with this article can be found in the online
+% version at doi:xx.xxxx/j.biortech.20xx.xxxxxx.
+
+\end{document}

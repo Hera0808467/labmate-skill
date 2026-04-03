@@ -1,0 +1,478 @@
+%% =============================================================================
+%% 中文学位论文 LaTeX 模板
+%% Chinese Thesis / Dissertation Template
+%% 适用于: 硕士/博士学位论文
+%% =============================================================================
+\documentclass[
+  a4paper,
+  zihao=-4,          % 正文小四号字
+  linespread=1.5,    % 1.5 倍行距
+  heading=true,
+]{ctexart}
+%% 如果是长篇学位论文，可改为 ctexbook 并使用 \chapter
+
+%% ---------------------------------------------------------------------------
+%% 宏包 / Packages
+%% ---------------------------------------------------------------------------
+\usepackage{amsmath,amssymb}       % 数学公式
+\usepackage{graphicx}              % 图片
+\usepackage{booktabs}              % 三线表
+\usepackage{siunitx}               % SI 单位
+\usepackage{multirow}              % 合并单元格
+\usepackage{subcaption}            % 子图
+\usepackage{hyperref}              % 超链接
+\usepackage{geometry}              % 页面设置
+\usepackage{fancyhdr}              % 页眉页脚
+\usepackage{setspace}              % 行距
+\usepackage{titletoc}              % 目录格式
+\usepackage{enumitem}              % 列表格式
+\usepackage{caption}               % 图表标题
+\usepackage{xcolor}                % 颜色
+\usepackage{pdfpages}              % 插入 PDF 页面（扫描件等）
+\usepackage{natbib}                % 参考文献
+\usepackage{gbt7714}               % GB/T 7714-2015 参考文献格式
+
+%% ---------------------------------------------------------------------------
+%% 页面设置
+%% ---------------------------------------------------------------------------
+\geometry{
+  top=2.5cm,
+  bottom=2.5cm,
+  left=3.0cm,
+  right=2.5cm,
+  headheight=1.5cm,
+  footskip=1.0cm,
+}
+
+%% ---------------------------------------------------------------------------
+%% 章节标题格式（ctex 设置）
+%% ---------------------------------------------------------------------------
+\ctexset{
+  section = {
+    format   = \zihao{3}\heiti\centering,
+    name     = {第,章},
+    number   = \chinese{section},
+    aftername = \quad,
+    beforeskip = 24pt,
+    afterskip  = 18pt,
+  },
+  subsection = {
+    format   = \zihao{4}\heiti\raggedright,
+    beforeskip = 12pt,
+    afterskip  = 6pt,
+  },
+  subsubsection = {
+    format   = \zihao{-4}\heiti\raggedright,
+    beforeskip = 12pt,
+    afterskip  = 6pt,
+  },
+}
+
+%% ---------------------------------------------------------------------------
+%% 页眉页脚
+%% ---------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\zihao{5}\songti XX大学硕士学位论文}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%% ---------------------------------------------------------------------------
+%% 图表标题格式
+%% ---------------------------------------------------------------------------
+\captionsetup{
+  font       = small,
+  labelsep   = quad,
+  figureposition = bottom,
+  tableposition  = top,
+}
+\captionsetup[figure]{name={图}}
+\captionsetup[table]{name={表}}
+
+%% ---------------------------------------------------------------------------
+%% 超链接设置
+%% ---------------------------------------------------------------------------
+\hypersetup{
+  colorlinks  = true,
+  linkcolor   = black,
+  citecolor   = blue!60!black,
+  urlcolor    = blue!80!black,
+  pdfauthor   = {作者姓名},
+  pdftitle    = {园林废弃物热解制备生物炭及其应用研究},
+}
+
+%% ---------------------------------------------------------------------------
+%% 自定义命令
+%% ---------------------------------------------------------------------------
+\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}  % 上标引用
+
+%% =============================================================================
+%% 正文开始
+%% =============================================================================
+\begin{document}
+
+%% ***************************************************************************
+%% 封面 / Cover Page
+%% ***************************************************************************
+\begin{titlepage}
+  \begin{center}
+
+    \vspace*{1.0cm}
+
+    %% 学校名称
+    {\zihao{1}\heiti\bfseries XX大学}
+
+    \vspace{0.5cm}
+
+    %% 论文类别
+    {\zihao{2}\heiti 硕士学位论文}
+
+    \vspace{2.0cm}
+
+    %% 论文题目
+    {\zihao{2}\heiti\bfseries
+      园林废弃物热解制备生物炭\\[6pt]
+      及其对土壤改良效果的研究
+    }
+
+    \vspace{1.0cm}
+
+    {\zihao{2}\textbf{%
+      Study on Biochar Preparation from Garden Waste\\[4pt]
+      Pyrolysis and Its Soil Amendment Effects
+    }}
+
+    \vspace{2.5cm}
+
+    %% 信息表
+    {
+      \zihao{3}\songti
+      \renewcommand{\arraystretch}{1.8}
+      \begin{tabular}{r@{\quad}l}
+        \textbf{作\qquad 者：} & 张三 \\
+        \textbf{导\qquad 师：} & 李四 \enspace 教授 \\
+        \textbf{学\qquad 院：} & 环境科学与工程学院 \\
+        \textbf{专\qquad 业：} & 环境工程 \\
+        \textbf{研究方向：}     & 固体废物资源化利用 \\
+      \end{tabular}
+    }
+
+    \vfill
+
+    %% 日期
+    {\zihao{3}\songti 二〇二六年六月}
+
+  \end{center}
+\end{titlepage}
+
+%% ***************************************************************************
+%% 声明页 / Declaration
+%% ***************************************************************************
+\newpage
+\thispagestyle{empty}
+
+\begin{center}
+  {\zihao{3}\heiti 学位论文原创性声明}
+\end{center}
+\vspace{1em}
+
+本人郑重声明：所呈交的学位论文是本人在导师指导下独立进行研究工作所取得的
+成果。除文中已经注明引用的内容外，本论文不含任何其他个人或集体已经发表或
+撰写过的作品成果。对本文的研究做出重要贡献的个人和集体，均已在文中以明确
+方式标明。本人完全意识到本声明的法律结果由本人承担。
+
+\vspace{3em}
+\begin{flushright}
+  学位论文作者签名：\underline{\hspace{4cm}} \\[1em]
+  日期：\underline{\hspace{2cm}}年\underline{\hspace{1.5cm}}月\underline{\hspace{1.5cm}}日
+\end{flushright}
+
+\vspace{4em}
+
+\begin{center}
+  {\zihao{3}\heiti 学位论文使用授权书}
+\end{center}
+\vspace{1em}
+
+本学位论文作者完全了解学校有关保留、使用学位论文的规定，同意学校保留并
+向国家有关部门或机构送交论文的复印件和电子版，允许论文被查阅和借阅。
+
+\vspace{3em}
+\begin{flushright}
+  学位论文作者签名：\underline{\hspace{4cm}} \qquad
+  导师签名：\underline{\hspace{4cm}} \\[1em]
+  日期：\underline{\hspace{2cm}}年\underline{\hspace{1.5cm}}月\underline{\hspace{1.5cm}}日
+\end{flushright}
+
+%% ***************************************************************************
+%% 中文摘要
+%% ***************************************************************************
+\newpage
+\setcounter{page}{1}
+\pagenumbering{Roman}
+
+\begin{center}
+  {\zihao{3}\heiti 摘\quad 要}
+\end{center}
+\vspace{1em}
+
+% 研究背景（1–2句）
+随着城市绿化面积的不断扩大，园林废弃物的产生量逐年增加，其资源化利用已
+成为固体废物管理领域的重要课题。
+
+% 研究方法（2–3句）
+本研究以城市园林废弃物（修剪枝条、落叶、草坪修剪物）为原料，采用慢速热
+解技术在不同温度（\SIrange{300}{700}{\degreeCelsius}）下制备生物炭，
+系统研究了热解温度对生物炭理化性质的影响，并通过盆栽试验评价了生物炭对
+土壤理化性质和植物生长的改良效果。
+
+% 主要结果（3–5句）
+结果表明：（1）随热解温度升高，生物炭产率从 \SI{45.3}{\percent} 降至
+\SI{28.5}{\percent}，比表面积从 \SI{5.2}{\metre\squared\per\gram} 增至
+\SI{287.6}{\metre\squared\per\gram}；（2）\SI{500}{\degreeCelsius} 条件
+下制备的生物炭兼具较高的比表面积和丰富的表面含氧官能团；（3）施用
+\SI{2}{\percent} 生物炭可显著提高土壤持水能力（$p<0.05$），促进植物
+生长。
+
+% 结论与意义（1–2句）
+本研究为园林废弃物的减量化、资源化利用提供了技术参考和理论依据。
+
+\vspace{2em}
+\noindent\textbf{关键词：}园林废弃物；热解；生物炭；土壤改良；资源化利用
+
+%% ***************************************************************************
+%% 英文摘要 / Abstract
+%% ***************************************************************************
+\newpage
+
+\begin{center}
+  {\zihao{3}\bfseries Abstract}
+\end{center}
+\vspace{1em}
+
+% Background
+With the continuous expansion of urban green spaces, the generation of garden
+waste has been increasing year by year, and its resource utilization has
+become an important issue in solid waste management.
+
+% Methods
+In this study, urban garden waste (pruning branches, fallen leaves, and lawn
+clippings) was used as feedstock to prepare biochar via slow pyrolysis at
+temperatures ranging from \SIrange{300}{700}{\degreeCelsius}. The effects of
+pyrolysis temperature on the physicochemical properties of biochar were
+systematically investigated. Pot experiments were conducted to evaluate the
+soil amendment effects of biochar on soil properties and plant growth.
+
+% Results
+The results showed that: (1) biochar yield decreased from \SI{45.3}{\percent}
+to \SI{28.5}{\percent} with increasing temperature, while BET surface area
+increased from \SI{5.2}{\metre\squared\per\gram} to
+\SI{287.6}{\metre\squared\per\gram}; (2) biochar produced at
+\SI{500}{\degreeCelsius} exhibited both high surface area and abundant
+oxygen-containing functional groups; (3) application of \SI{2}{\percent}
+biochar significantly improved soil water-holding capacity ($p<0.05$) and
+promoted plant growth.
+
+% Conclusion
+This study provides technical references and a theoretical basis for the
+reduction and resource utilization of garden waste.
+
+\vspace{2em}
+\noindent\textbf{Keywords:} Garden waste; Pyrolysis; Biochar; Soil amendment;
+Resource utilization
+
+%% ***************************************************************************
+%% 目录 / Table of Contents
+%% ***************************************************************************
+\newpage
+\tableofcontents
+\newpage
+
+%% ***************************************************************************
+%% 正文部分
+%% ***************************************************************************
+\setcounter{page}{1}
+\pagenumbering{arabic}
+
+%% ===========================================================================
+%% 第一章 绪论
+%% ===========================================================================
+\section{绪论}\label{sec:intro}
+
+\subsection{研究背景与意义}\label{subsec:background}
+% 园林废弃物的产生量、组成、处理现状
+% 资源化利用的必要性
+
+\subsection{国内外研究进展}\label{subsec:review}
+
+\subsubsection{园林废弃物热处理技术}
+% 热解、气化、水热碳化
+
+\subsubsection{生物炭的性质与影响因素}
+% 温度、原料、停留时间
+
+\subsubsection{生物炭在土壤改良中的应用}
+% 保水、保肥、碳封存
+
+\subsection{研究目的与内容}\label{subsec:objectives}
+% 列出具体研究内容
+
+\subsection{技术路线}\label{subsec:roadmap}
+% 插入技术路线图
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.8\linewidth]{figures/roadmap.pdf}
+%   \caption{研究技术路线}
+%   \label{fig:roadmap}
+% \end{figure}
+
+%% ===========================================================================
+%% 第二章 材料与方法
+%% ===========================================================================
+\section{材料与方法}\label{sec:methods}
+
+\subsection{实验材料}\label{subsec:materials}
+% 园林废弃物来源、组成
+% 化学试剂
+
+\subsection{实验仪器与设备}\label{subsec:equipment}
+% 表格列出仪器名称、型号、厂家
+
+\subsection{实验方法}\label{subsec:methods-detail}
+
+\subsubsection{园林废弃物预处理}
+% 晾干、粉碎、过筛
+
+\subsubsection{热解实验}
+% 管式炉、升温程序、气氛
+
+\subsubsection{生物炭表征}
+% 工业分析、元素分析、BET、FTIR、XRD、SEM、TGA
+
+\subsubsection{土壤改良盆栽实验}
+% 试验设计、施用量、培养时间
+
+\subsection{数据分析}\label{subsec:data-analysis}
+% 统计方法、软件
+
+%% ===========================================================================
+%% 第三章 结果与讨论
+%% ===========================================================================
+\section{结果与讨论}\label{sec:results}
+
+\subsection{园林废弃物基本性质}\label{subsec:feedstock-char}
+
+%% ---------------------------------------------------------------------------
+%% 示例表格
+%% ---------------------------------------------------------------------------
+\begin{table}[htbp]
+  \centering
+  \caption{园林废弃物原料基本性质（干基）}
+  \label{tab:feedstock}
+  \begin{tabular}{@{}lS[table-format=2.2]@{}}
+    \toprule
+    \textbf{参数}          & {\textbf{含量 (\%)}} \\
+    \midrule
+    水分                    & 8.35  \\
+    挥发分                  & 72.18 \\
+    灰分                    & 6.42  \\
+    固定碳\textsuperscript{*} & 13.05 \\
+    \addlinespace
+    C                       & 46.53 \\
+    H                       & 6.12  \\
+    N                       & 1.28  \\
+    S                       & 0.15  \\
+    O\textsuperscript{*}    & 39.50 \\
+    \addlinespace
+    纤维素                  & 35.20 \\
+    半纤维素                & 22.40 \\
+    木质素                  & 18.60 \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\footnotesize \textsuperscript{*}差减法计算。}
+\end{table}
+
+\subsection{热解温度对生物炭产率的影响}\label{subsec:yield}
+
+\subsection{生物炭理化性质分析}\label{subsec:biochar-prop}
+
+\subsubsection{比表面积与孔隙结构}
+
+\subsubsection{FTIR分析}
+
+%% ---------------------------------------------------------------------------
+%% 示例图
+%% ---------------------------------------------------------------------------
+\begin{figure}[htbp]
+  \centering
+  % \includegraphics[width=0.85\linewidth]{figures/ftir.pdf}
+  \rule{0.85\linewidth}{5cm}% 占位符——替换为实际图片
+  \caption{不同热解温度下园林废弃物生物炭的FTIR光谱}
+  \label{fig:ftir}
+\end{figure}
+
+\subsubsection{XRD分析}
+
+\subsubsection{SEM形貌分析}
+
+\subsection{生物炭对土壤性质的影响}\label{subsec:soil}
+
+\subsection{生物炭对植物生长的影响}\label{subsec:plant}
+
+%% ===========================================================================
+%% 第四章 结论与展望
+%% ===========================================================================
+\section{结论与展望}\label{sec:conclusions}
+
+\subsection{主要结论}\label{subsec:main-conclusions}
+% 列出 3–5 条主要结论
+
+\subsection{创新点}\label{subsec:innovations}
+% 本论文的创新之处
+
+\subsection{不足与展望}\label{subsec:future}
+% 研究局限性
+% 未来研究方向
+
+%% ===========================================================================
+%% 参考文献
+%% ===========================================================================
+\newpage
+\addcontentsline{toc}{section}{参考文献}
+
+%% GB/T 7714 格式由 gbt7714 宏包自动处理
+\bibliographystyle{gbt7714-numerical}   % 顺序编码制
+%% 或使用 gbt7714-author-year 为著者-出版年制
+\bibliography{references}
+
+%% ===========================================================================
+%% 致谢
+%% ===========================================================================
+\newpage
+\addcontentsline{toc}{section}{致谢}
+\section*{致\quad 谢}
+
+衷心感谢导师李四教授在课题选定、实验设计、论文撰写等方面给予的悉心指导
+和帮助。感谢课题组全体成员在实验过程中提供的支持与协助。感谢国家自然科学
+基金（项目编号：XXXXXXXX）的资助。最后，感谢家人的理解与支持。
+
+%% ===========================================================================
+%% 附录（可选）
+%% ===========================================================================
+% \newpage
+% \appendix
+% \addcontentsline{toc}{section}{附录}
+% \section*{附\quad 录}
+% 补充数据表格、原始数据等
+
+%% ===========================================================================
+%% 个人简历（可选）
+%% ===========================================================================
+% \newpage
+% \addcontentsline{toc}{section}{个人简历}
+% \section*{个人简历}
+% 姓名、出生年月、教育背景、发表论文情况等
+
+\end{document}

@@ -1,0 +1,10 @@
+lab-logs/
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+dist/
+build/
+.env
+output/
+figures/

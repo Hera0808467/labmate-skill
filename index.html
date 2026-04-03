@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔬 Labmate — 实验室搭子</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #d2a8ff;
+    --accent4: #f97583;
+    --accent5: #ffa657;
+    --gradient: linear-gradient(135deg, #58a6ff 0%, #3fb950 50%, #d2a8ff 100%);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(88,166,255,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 50%, rgba(63,185,80,0.06) 0%, transparent 50%);
+    animation: drift 20s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-3%, 2%); }
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-emoji { font-size: 72px; margin-bottom: 20px; filter: drop-shadow(0 0 30px rgba(88,166,255,0.3)); }
+  .hero h1 { font-size: 48px; font-weight: 700; margin-bottom: 8px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero .subtitle { font-size: 20px; color: var(--text-muted); margin-bottom: 24px; }
+  .hero .domain-tag {
+    display: inline-block;
+    background: rgba(63,185,80,0.15);
+    border: 1px solid rgba(63,185,80,0.3);
+    color: var(--accent2);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .badges { margin-top: 24px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badges img { height: 22px; }
+
+  /* Container */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  /* Section */
+  section { margin-bottom: 60px; }
+  .section-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title .icon { font-size: 28px; }
+
+  /* Module Cards */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .module-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+  .module-card .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .module-card .card-emoji { font-size: 32px; }
+  .module-card .card-title { font-size: 18px; font-weight: 600; }
+  .module-card .card-cmd {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 13px;
+    color: var(--accent2);
+    background: rgba(63,185,80,0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .module-card .card-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 12px; }
+  .module-card .card-features { list-style: none; }
+  .module-card .card-features li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 3px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .module-card .card-features li::before {
+    content: '›';
+    position: absolute;
+    left: 4px;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  /* Pipeline */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 40px 0;
+  }
+  .pipeline-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-align: center;
+    min-width: 140px;
+    transition: transform 0.2s;
+  }
+  .pipeline-step:hover { transform: scale(1.05); }
+  .pipeline-step .step-emoji { font-size: 28px; display: block; margin-bottom: 6px; }
+  .pipeline-step .step-name { font-size: 13px; font-weight: 600; }
+  .pipeline-step .step-cmd { font-family: monospace; font-size: 11px; color: var(--accent2); }
+  .pipeline-arrow {
+    font-size: 24px;
+    color: var(--text-muted);
+    padding: 0 6px;
+  }
+
+  /* Keyword Cloud */
+  .keyword-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .keyword {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid;
+    transition: transform 0.15s;
+    cursor: default;
+  }
+  .keyword:hover { transform: scale(1.08); }
+  .kw-blue { background: rgba(88,166,255,0.1); border-color: rgba(88,166,255,0.3); color: var(--accent); }
+  .kw-green { background: rgba(63,185,80,0.1); border-color: rgba(63,185,80,0.3); color: var(--accent2); }
+  .kw-purple { background: rgba(210,168,255,0.1); border-color: rgba(210,168,255,0.3); color: var(--accent3); }
+  .kw-red { background: rgba(249,119,131,0.1); border-color: rgba(249,119,131,0.3); color: var(--accent4); }
+  .kw-orange { background: rgba(255,166,87,0.1); border-color: rgba(255,166,87,0.3); color: var(--accent5); }
+
+  /* Tools Table */
+  .tools-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .tools-table th, .tools-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .tools-table th {
+    background: rgba(88,166,255,0.08);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tools-table tr:last-child td { border-bottom: none; }
+  .tools-table tr:hover td { background: rgba(88,166,255,0.03); }
+  .tools-table code {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12px;
+    background: rgba(110,118,129,0.15);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  /* Install */
+  .install-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .install-header {
+    padding: 12px 16px;
+    background: rgba(88,166,255,0.08);
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .install-code {
+    padding: 16px;
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 13px;
+    color: var(--accent2);
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* Templates */
+  .templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .template-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .template-card .tpl-icon { font-size: 36px; margin-bottom: 8px; }
+  .template-card .tpl-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  .template-card .tpl-desc { color: var(--text-muted); font-size: 13px; }
+  .template-card .tpl-file { font-family: monospace; font-size: 12px; color: var(--accent); margin-top: 6px; }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  footer .footer-links { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+
+  /* Stats */
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-size: 36px;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 13px; color: var(--text-muted); }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 32px; }
+    .hero .subtitle { font-size: 16px; }
+    .pipeline { flex-direction: column; gap: 8px; }
+    .pipeline-arrow { transform: rotate(90deg); }
+    .stats-row { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-emoji">🔬</div>
+  <h1>Labmate — 实验室搭子</h1>
+  <p class="subtitle">从文献调研到论文发表，全流程科研 AI 助手</p>
+  <span class="domain-tag">🌿 园林垃圾的处理处置 — Garden Waste Treatment & Disposal</span>
+  <div class="badges">
+    <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="MIT">
+    <img src="https://img.shields.io/badge/Python-3.9%2B-blue.svg" alt="Python">
+    <img src="https://img.shields.io/badge/Claude%20Code-Skill-blueviolet" alt="Claude Code">
+    <img src="https://img.shields.io/badge/AgentSkills-Standard-green" alt="AgentSkills">
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">功能模块</div></div>
+    <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Python 工具</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">LaTeX 模板</div></div>
+    <div class="stat-item"><div class="stat-num">65+</div><div class="stat-label">领域术语</div></div>
+  </div>
+
+  <!-- Pipeline -->
+  <section>
+    <div class="section-title"><span class="icon">🔄</span> 全流程 Pipeline</div>
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <span class="step-emoji">📚</span>
+        <span class="step-name">文献调研</span>
+        <span class="step-cmd">/lit-review</span>
+      </div>
+      <span class="pipeline-arrow">→</span>
+      <div class="pipeline-step">
+        <span class="step-emoji">🧪</span>
+        <span class="step-name">实验设计</span>
+        <span class="step-cmd">/exp-design</span>
+      </div>
+      <span class="pipeline-arrow">→</span>
+      <div class="pipeline-step">
+        <span class="step-emoji">📊</span>
+        <span class="step-name">数据分析</span>
+        <span class="step-cmd">/analyze</span>
+      </div>
+      <span class="pipeline-arrow">→</span>
+      <div class="pipeline-step">
+        <span class="step-emoji">✍️</span>
+        <span class="step-name">论文写作</span>
+        <span class="step-cmd">/write-paper</span>
+      </div>
+      <span class="pipeline-arrow">→</span>
+      <div class="pipeline-step">
+        <span class="step-emoji">📝</span>
+        <span class="step-name">实验记录</span>
+        <span class="step-cmd">/lab-log</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <section>
+    <div class="section-title"><span class="icon">🧩</span> 五大模块</div>
+    <div class="modules-grid">
+
+      <div class="module-card">
+        <div class="card-header">
+          <span class="card-emoji">📚</span>
+          <div>
+            <div class="card-title">文献调研</div>
+            <span class="card-cmd">/lit-review</span>
+          </div>
+        </div>
+        <p class="card-desc">系统性文献检索与综述</p>
+        <ul class="card-features">
+          <li>WoS / Scopus / CNKI / Google Scholar 搜索策略</li>
+          <li>PRISMA 流程图描述</li>
+          <li>结构化文献综述表</li>
+          <li>BibTeX 自动生成</li>
+          <li>Research Gap 识别矩阵</li>
+        </ul>
+      </div>
+
+      <div class="module-card">
+        <div class="card-header">
+          <span class="card-emoji">🧪</span>
+          <div>
+            <div class="card-title">实验设计</div>
+            <span class="card-cmd">/exp-design</span>
+          </div>
+        </div>
+        <p class="card-desc">科学严谨的实验方案</p>
+        <ul class="card-features">
+          <li>单因素 / 正交 / 响应面（BBD, CCD）</li>
+          <li>变量控制表（自变量、因变量、控制变量）</li>
+          <li>3 套完整 SOP（堆肥、热解、吸附）</li>
+          <li>安全检查清单 & PPE 要求</li>
+          <li>设备校准协议</li>
+        </ul>
+      </div>
+
+      <div class="module-card">
+        <div class="card-header">
+          <span class="card-emoji">📊</span>
+          <div>
+            <div class="card-title">数据分析</div>
+            <span class="card-cmd">/analyze</span>
+          </div>
+        </div>
+        <p class="card-desc">统计分析与学术可视化</p>
+        <ul class="card-features">
+          <li>ANOVA, t-test, 相关性分析</li>
+          <li>动力学拟合（PFO, PSO, Elovich, IPD）</li>
+          <li>等温线（Langmuir, Freundlich, Temkin）</li>
+          <li>热力学参数（ΔG°, ΔH°, ΔS°）</li>
+          <li>TGA 动力学（Coats-Redfern）</li>
+          <li>期刊级学术图表生成</li>
+        </ul>
+      </div>
+
+      <div class="module-card">
+        <div class="card-header">
+          <span class="card-emoji">✍️</span>
+          <div>
+            <div class="card-title">论文写作</div>
+            <span class="card-cmd">/write-paper</span>
+          </div>
+        </div>
+        <p class="card-desc">IMRaD 结构论文撰写</p>
+        <ul class="card-features">
+          <li>中英文学术写作</li>
+          <li>摘要公式：Gap → Aim → Method → Result → Implication</li>
+          <li>降低 AI 写作痕迹策略</li>
+          <li>9 大 SCI 期刊格式支持</li>
+          <li>LaTeX / Word 双格式输出</li>
+        </ul>
+      </div>
+
+      <div class="module-card">
+        <div class="card-header">
+          <span class="card-emoji">📝</span>
+          <div>
+            <div class="card-title">实验记录</div>
+            <span class="card-cmd">/lab-log</span>
+          </div>
+        </div>
+        <p class="card-desc">结构化实验日志管理</p>
+        <ul class="card-features">
+          <li>标准化记录模板</li>
+          <li>实验进度追踪器</li>
+          <li>异常 & 偏差记录</li>
+          <li>设备校准日志</li>
+          <li>样品追踪系统</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Domain Keywords -->
+  <section>
+    <div class="section-title"><span class="icon">🌿</span> 研究领域关键词</div>
+    <div class="keyword-cloud">
+      <span class="keyword kw-green">堆肥 Composting</span>
+      <span class="keyword kw-red">热解 Pyrolysis</span>
+      <span class="keyword kw-blue">生物炭 Biochar</span>
+      <span class="keyword kw-purple">厌氧消化 Anaerobic Digestion</span>
+      <span class="keyword kw-orange">重金属吸附 Heavy Metal Adsorption</span>
+      <span class="keyword kw-green">木质纤维素 Lignocellulose</span>
+      <span class="keyword kw-blue">园林废弃物 Garden Waste</span>
+      <span class="keyword kw-red">气化 Gasification</span>
+      <span class="keyword kw-purple">腐殖质 Humic Substance</span>
+      <span class="keyword kw-orange">温室气体 GHG Emission</span>
+      <span class="keyword kw-green">共堆肥 Co-composting</span>
+      <span class="keyword kw-blue">水热碳化 HTC</span>
+      <span class="keyword kw-red">催化热解 Catalytic Pyrolysis</span>
+      <span class="keyword kw-purple">BET 比表面积</span>
+      <span class="keyword kw-orange">FTIR 红外光谱</span>
+      <span class="keyword kw-green">Van Soest 纤维分析</span>
+      <span class="keyword kw-blue">响应面 RSM</span>
+      <span class="keyword kw-red">Langmuir 等温线</span>
+    </div>
+  </section>
+
+  <!-- Python Tools -->
+  <section>
+    <div class="section-title"><span class="icon">🐍</span> Python 工具脚本</div>
+    <table class="tools-table">
+      <thead>
+        <tr><th>脚本</th><th>功能</th><th>用法示例</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>scholar_search.py</code></td>
+          <td>学术论文搜索（Semantic Scholar + CrossRef）</td>
+          <td><code>--query "garden waste biochar" --limit 20</code></td>
+        </tr>
+        <tr>
+          <td><code>stats_analysis.py</code></td>
+          <td>统计分析（ANOVA, t-test, 正态性检验）</td>
+          <td><code>--file data.csv --test anova --groups treatment</code></td>
+        </tr>
+        <tr>
+          <td><code>plot_generator.py</code></td>
+          <td>学术图表生成（bar, line, scatter, heatmap）</td>
+          <td><code>--file data.csv --type bar --x group --y value</code></td>
+        </tr>
+        <tr>
+          <td><code>bibtex_manager.py</code></td>
+          <td>参考文献管理（DOI 查询、BibTeX 合并）</td>
+          <td><code>--add-doi "10.1016/j.biortech.2024.xxx"</code></td>
+        </tr>
+        <tr>
+          <td><code>rsm_designer.py</code></td>
+          <td>响应面实验设计（BBD, CCD + 3D 曲面图）</td>
+          <td><code>--design bbd --factors "temp:300-700,time:30-120"</code></td>
+        </tr>
+        <tr>
+          <td><code>kinetics_fitter.py</code></td>
+          <td>动力学 / 等温线 / 热力学拟合</td>
+          <td><code>--file data.csv --model pso</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- LaTeX Templates -->
+  <section>
+    <div class="section-title"><span class="icon">📄</span> LaTeX 模板</div>
+    <div class="templates-grid">
+      <div class="template-card">
+        <div class="tpl-icon">🔷</div>
+        <div class="tpl-name">Elsevier</div>
+        <div class="tpl-desc">Bioresource Technology, Waste Management 等</div>
+        <div class="tpl-file">templates/elsevier.tex</div>
+      </div>
+      <div class="template-card">
+        <div class="tpl-icon">🟢</div>
+        <div class="tpl-name">Springer Nature</div>
+        <div class="tpl-desc">Environmental Science and Pollution Research 等</div>
+        <div class="tpl-file">templates/springer.tex</div>
+      </div>
+      <div class="template-card">
+        <div class="tpl-icon">🔴</div>
+        <div class="tpl-name">中文学位论文</div>
+        <div class="tpl-desc">ctexart 排版，GB/T 7714 引用格式</div>
+        <div class="tpl-file">templates/chinese_thesis.tex</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section>
+    <div class="section-title"><span class="icon">📦</span> 安装</div>
+    <div class="install-block">
+      <div class="install-header">🤖 Claude Code</div>
+      <div class="install-code">git clone https://github.com/Hera0808467/labmate-skill.git ~/.claude/skills/labmate</div>
+    </div>
+    <div class="install-block">
+      <div class="install-header">🦞 OpenClaw</div>
+      <div class="install-code">git clone https://github.com/Hera0808467/labmate-skill.git ~/.openclaw/workspace/skills/labmate</div>
+    </div>
+    <div class="install-block">
+      <div class="install-header">🐍 Python 依赖（可选）</div>
+      <div class="install-code">pip3 install -r requirements.txt</div>
+    </div>
+  </section>
+
+  <!-- Project Structure -->
+  <section>
+    <div class="section-title"><span class="icon">🗂️</span> 项目结构</div>
+    <div class="install-block">
+      <div class="install-code" style="font-size: 12px; line-height: 1.7;">labmate-skill/
+├── SKILL.md                      <span style="color:var(--text-muted)"># Skill 主入口</span>
+├── prompts/                      <span style="color:var(--text-muted)"># 5 个 Prompt 模板</span>
+│   ├── lit_review.md
+│   ├── exp_design.md
+│   ├── data_analysis.md
+│   ├── paper_writer.md
+│   └── lab_log.md
+├── tools/                        <span style="color:var(--text-muted)"># 6 个 Python 工具</span>
+│   ├── scholar_search.py
+│   ├── stats_analysis.py
+│   ├── plot_generator.py
+│   ├── bibtex_manager.py
+│   ├── rsm_designer.py
+│   └── kinetics_fitter.py
+├── templates/                    <span style="color:var(--text-muted)"># 3 个 LaTeX 模板</span>
+│   ├── elsevier.tex
+│   ├── springer.tex
+│   └── chinese_thesis.tex
+├── references/                   <span style="color:var(--text-muted)"># 领域参考文档</span>
+│   ├── garden_waste_keywords.md
+│   └── common_methods.md
+└── lab-logs/                     <span style="color:var(--text-muted)"># 实验日志（gitignored）</span></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div>🔬 Labmate — 实验室搭子 v1.0.0</div>
+  <div style="margin-top:4px;">Built with <a href="https://github.com/anthropics/claude-code">Claude Code</a> · Powered by <a href="https://github.com/nicepkg/openclaw">OpenClaw</a></div>
+  <div class="footer-links">
+    <a href="https://github.com/Hera0808467/labmate-skill">GitHub</a>
+    <a href="https://github.com/Hera0808467/labmate-skill/blob/main/SKILL.md">SKILL.md</a>
+    <a href="https://github.com/titanwings/colleague-skill">同事.skill</a>
+  </div>
+  <div style="margin-top:12px; color: var(--text-muted); font-size: 12px;">MIT License</div>
+</footer>
+
+</body>
+</html>
